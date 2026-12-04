@@ -1,0 +1,25 @@
+=== Test 1: dataset.csv ===
+Total lines loaded: 17248
+Line 1 (header): Area Name;Year;Variable;Value;Rank;Note
+Line 2 (first record): Massachusetts;2021;Enrollment Rate For Public Grade K-12;90.69;21;
+Last line (17248): ... (last row in your file)
+Line 0 (invalid -> empty): ''
+Line -3 (invalid -> empty): ''
+Line 17249 (out of range -> empty): ''
+Matches for 'Massachusetts' (2):
+  [1] Massachusetts;2021;Enrollment Rate For Public Grade K-12;90.69;21;
+  [2] Massachusetts;2023;Pct Of Pop 25 & Over, College Grad Or More;47.8;2;
+Matches for 'NonexistentState' (0) -> pointer is nullptr
+Copied line count: 17248 | Assigned line count: 17248
+
+=== Test 2: weblog_small.txt ===
+Total lines loaded: 5
+Line 1: 192.168.1.10 - - [1/Dec/2026:13:55:36 +0000] "GET /index.html HTTP/1.1" 200 2326
+Line 2: 192.168.1.15 - - [1/Dec/2026:13:56:02 +0000] "POST /login HTTP/1.1" 200 512
+Matches for '200' (3):
+  [1] 192.168.1.10 - - [1/Dec/2026:13:55:36 +0000] "GET /index.html HTTP/1.1" 200 2326
+  [2] 192.168.1.15 - - [1/Dec/2026:13:56:02 +0000] "POST /login HTTP/1.1" 200 512
+  [3] 192.168.1.22 - - [1/Dec/2026:13:57:19 +0000] "GET /dashboard.html HTTP/1.1" 200 4108
+
+=== Test 3: Missing File ===
+loadFromFile("does_not_exist.csv") returned: false, line count: 0
